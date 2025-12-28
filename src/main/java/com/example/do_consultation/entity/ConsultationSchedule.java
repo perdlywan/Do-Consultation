@@ -21,12 +21,10 @@ public class ConsultationSchedule {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // USER yang request konsultasi
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // PAKAR yang dikonsultasi
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "pakar_profile_id", nullable = false)
     private PakarProfile pakarProfile;

@@ -17,7 +17,7 @@ public class JwtUtil {
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(SECRET_KEY.getBytes(StandardCharsets.UTF_8));
     }
-    private final long EXPIRATION = 1000 * 60 * 30; //  1/2 jam
+    private final long EXPIRATION = 1000 * 60 * 30;
 
     public String generateToken(String username, String role) {
         return Jwts.builder()
