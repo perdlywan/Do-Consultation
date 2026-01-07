@@ -12,34 +12,36 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name="users")
 @EntityListeners(AuditingEntityListener.class)
+@Table(name = "users")
 @Data
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
-    private String username;
     private String email;
+    private String username;
     private String password;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="ROLE")
+    @Column(name = "role", nullable = false)
     private Role role;
 
     @CreatedDate
+    @Column(name = "created_date", updatable = false)
     private LocalDateTime createdDate;
 
     @LastModifiedDate
+    @Column(name = "modified_date")
     private LocalDateTime modifiedDate;
 
     @CreatedBy
-    @Column(name="created_by")
+    @Column(name = "created_by", updatable = false)
     private String createdBy;
 
     @LastModifiedBy
-    @Column(name="modified_by")
+    @Column(name = "modified_by")
     private String modifiedBy;
-
 }
